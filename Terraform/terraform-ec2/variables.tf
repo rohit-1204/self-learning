@@ -18,6 +18,6 @@ variable "instance_type" {
 }
 
 variable "my_ip" {
-  description = "Your public IP with /32"
+  description = "0.0.0.0/32"
   type        = string
 }
