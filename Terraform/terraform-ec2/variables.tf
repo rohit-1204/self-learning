@@ -21,3 +21,8 @@ variable "my_ip" {
   description = "0.0.0.0/32"
   type        = string
 }
+variable "key_name" {
+  description = "Linux Server Key"
+  type        = string
+}
+
