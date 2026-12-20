@@ -8,8 +8,8 @@ CLUSTER_NAME="kind"
 NAMESPACE="dev"
 RELEASE_NAME="employee-app"
 
-BACKEND_IMAGE="employee-backend:v3"
-FRONTEND_IMAGE="employee-frontend:v4"
+BACKEND_IMAGE="employee-backend:v1"
+FRONTEND_IMAGE="employee-frontend:v1"
 
 CHART_PATH="./helm/employee-app"
 
@@ -79,3 +79,7 @@ echo "===================================="
 
 echo "To access the application, run:"
 echo "kubectl port-forward --address 0.0.0.0 svc/employee-app-frontend 8080:80 -n $NAMESPACE"
+
+# for kind only 
+kubectl port-forward --address 0.0.0.0 svc/employee-app-frontend 8080:80 -n $NAMESPACE
+
