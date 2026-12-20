@@ -15,6 +15,6 @@ data:
         }
 
         location /api/ {
-            proxy_pass http://employee-app-backend:8000/api/;
+            proxy_pass http://employee-app-backend:8000/;
         }
     }
