@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Management</title>
+</head>
+<body>
+    <h1>Employee Management System</h1>
+
+    <button onclick="getEmployees()">
+        Get Employees
+    </button>
+
+    <ul id="employees"></ul>
+
+    <script>
+        async function getEmployees() {
+            const response = await fetch("/api/employees");
+            const data = await response.json();
+
+            document.getElementById("employees").innerHTML =
+                data.map(e => `<li>${e.name}</li>`).join("");
+        }
+    </script>
+</body>
+</html>
