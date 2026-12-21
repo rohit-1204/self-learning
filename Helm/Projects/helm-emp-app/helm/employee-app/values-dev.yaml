@@ -1,0 +1,40 @@
+frontend:
+  replicaCount: 2
+
+  image:
+    repository: employee-frontend-dev
+    tag: v1
+    pullPolicy: IfNotPresent
+
+  service:
+    type: ClusterIP
+    port: 80
+
+backend:
+  replicaCount: 2
+
+  image:
+    repository: employee-backend-dev
+    tag: v1
+    pullPolicy: IfNotPresent
+
+  service:
+    port: 8000
+database:
+  enabled: true
+
+  name: employee_db
+  username: employee_user
+
+  image:
+    repository: postgres
+    tag: "16"
+    pullPolicy: IfNotPresent
+
+  storage:
+    size: 2Gi
+
+  service:
+    port: 5432
+
+  password: "DevOps@12345"

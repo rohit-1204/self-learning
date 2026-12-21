@@ -6,12 +6,12 @@ set -e
 # Project configuration
 CLUSTER_NAME="kind"
 NAMESPACE="dev"
-RELEASE_NAME="employee-app"
+RELEASE_NAME="employee-app-dev"
 
-BACKEND_IMAGE="employee-backend:v1"
-FRONTEND_IMAGE="employee-frontend:v1"
+BACKEND_IMAGE="employee-backend-dev:v1"
+FRONTEND_IMAGE="employee-frontend-dev:v1"
 
-CHART_PATH="./helm/employee-app"
+CHART_PATH="./helm/employee-app-dev"
 
 echo "===================================="
 echo " Employee Management Deployment"
