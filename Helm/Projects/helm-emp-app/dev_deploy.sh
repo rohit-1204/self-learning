@@ -20,7 +20,7 @@ echo "2. QA"
 echo "3. PROD"
 echo ""
 
-read -rp "Enter your choice (1-3): " ENV_CHOICE
+read -rp "Enter your choice (1-4): " ENV_CHOICE
 
 case "$ENV_CHOICE" in
     1)
@@ -30,8 +30,11 @@ case "$ENV_CHOICE" in
         ENV="qa"
         ;;
     3)
-        ENV="prod"
+        ENV="staging"
         ;;
+    4)
+        ENV="prod"
+        ;;    
     *)
         echo "ERROR: Invalid choice!"
         exit 1
@@ -119,10 +122,20 @@ echo " Environment: $ENV"
 echo " Namespace: $NAMESPACE"
 echo "===================================="
 
+if [ "$ENV" = "dev" ]; then
+    APP_PORT=8080
+else if [ "$ENV" = "qa" ]; then
+    APP_PORT=8082
+else if [ "$ENV" = "staging" ]; then
+    APP_PORT=8082
+else   
+    APP_PORT=8083
+fi
+
 echo ""
-echo "Application URL: Port 8080"
+echo "Application URL: Port $APP_PORT"
 echo "Starting port forwarding..."
 
 kubectl port-forward --address 0.0.0.0 \
-    svc/"$SERVICE_NAME" 8080:80 \
+    svc/"$SERVICE_NAME" $APP_PORT":80 \
     -n "$NAMESPACE"
