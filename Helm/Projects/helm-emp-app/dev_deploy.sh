@@ -126,7 +126,7 @@ echo "===================================="
 if [ "$ENV" = "dev" ]; then
     APP_PORT=8080
 elif [ "$ENV" = "qa" ]; then
-    APP_PORT=8082
+    APP_PORT=8081
 elif [ "$ENV" = "staging" ]; then
     APP_PORT=8082
 else   
@@ -138,5 +138,5 @@ echo "Application URL: Port $APP_PORT"
 echo "Starting port forwarding..."
 
 kubectl port-forward --address 0.0.0.0 \
-    svc/"$SERVICE_NAME" $APP_PORT":80 \
+    svc/"$SERVICE_NAME" "$APP_PORT:80" \
     -n "$NAMESPACE"
