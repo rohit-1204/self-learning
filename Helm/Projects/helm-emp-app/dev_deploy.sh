@@ -17,7 +17,8 @@ echo ""
 echo "Select deployment environment:"
 echo "1. DEV"
 echo "2. QA"
-echo "3. PROD"
+echo "3. STAGING"
+echo "4. PROD"
 echo ""
 
 read -rp "Enter your choice (1-4): " ENV_CHOICE
@@ -124,9 +125,9 @@ echo "===================================="
 
 if [ "$ENV" = "dev" ]; then
     APP_PORT=8080
-else if [ "$ENV" = "qa" ]; then
+elif [ "$ENV" = "qa" ]; then
     APP_PORT=8082
-else if [ "$ENV" = "staging" ]; then
+elif [ "$ENV" = "staging" ]; then
     APP_PORT=8082
 else   
     APP_PORT=8083
