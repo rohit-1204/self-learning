@@ -1,11 +1,11 @@
-```bash
+
 #!/bin/bash
 
 set -e
 
 # Project configuration
 CLUSTER_NAME="kind"
-CHART_PATH="./helm/employee-app-dev"
+CHART_PATH="./helm/employee-app"
 SERVICE_NAME="employee-app-frontend"
 
 echo "===================================="
@@ -126,4 +126,3 @@ echo "Starting port forwarding..."
 kubectl port-forward --address 0.0.0.0 \
     svc/"$SERVICE_NAME" 8080:80 \
     -n "$NAMESPACE"
-```
