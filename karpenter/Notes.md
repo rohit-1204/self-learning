@@ -1,4 +1,4 @@
-# Karpenter – Complete Notes for Beginners and DevOps Interviews
+# Karpenter
 
 **Level:** Beginner to Advanced  
 **Technology:** Kubernetes, AWS EKS, EC2, Helm  
@@ -6,39 +6,6 @@
 
 ---
 
-# Table of Contents
-
-1. Introduction to Karpenter
-2. Why Do We Need Karpenter?
-3. How Karpenter Works
-4. Karpenter Architecture
-5. Important Karpenter Components
-6. NodePool
-7. EC2NodeClass
-8. NodeClaim
-9. Karpenter Provisioning Workflow
-10. How Karpenter Selects EC2 Instances
-11. Karpenter Scaling Types
-12. Consolidation
-13. Spot and On-Demand Instances
-14. Karpenter vs Cluster Autoscaler
-15. Karpenter vs HPA
-16. Karpenter Installation Prerequisites
-17. Karpenter Installation on AWS EKS
-18. NodePool YAML Configuration
-19. EC2NodeClass YAML Configuration
-20. Practical Karpenter Project
-21. Important Karpenter Commands
-22. Karpenter Troubleshooting
-23. Production Best Practices
-24. Monitoring and Logging
-25. Real-Time Production Scenarios
-26. Important Interview Questions and Answers
-27. Quick Revision Notes
-28. Learning Roadmap
-29. Official Documentation
-
----
 
 # 1. Introduction to Karpenter
 
